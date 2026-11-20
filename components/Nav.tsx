@@ -1,10 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const links = ["Vehicles", "Energy", "Charging", "Robotaxi", "Semi", "Discover", "Shop"];
+const links = [
+  { label: "Design", href: "#design" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Performance", href: "#performance" },
+  { label: "The film", href: "#film" },
+];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -12,12 +18,14 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <nav className={`nav${scrolled ? " scrolled" : ""}`}>
-      <div className="logo">TESLA</div>
-      <div className="menu">{links.map((l) => <a key={l} href="#">{l}</a>)}</div>
+    <nav className={`nav${scrolled ? " scrolled" : ""}${menuOpen ? " menu-open" : ""}`} aria-label="Main navigation">
+      <a className="logo" href="#top" aria-label="Tesla Roadster home">TESLA</a>
+      <div className="menu" id="primary-menu">{links.map((link) => <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</a>)}</div>
       <div className="icons">
-        <svg viewBox="0 0 24 24" aria-label="Language"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
-        <svg viewBox="0 0 24 24" aria-label="Account"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
+        <a className="nav-reserve" href="#reserve">Reserve <span aria-hidden="true">↗</span></a>
+        <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((open) => !open)}>
+          <span /><span />
+        </button>
       </div>
     </nav>
   );

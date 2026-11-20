@@ -1,119 +1,99 @@
+import Image from "next/image";
 import CarArt from "@/components/CarArt";
-import Carousel from "@/components/Carousel";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import { assets } from "@/lib/assets";
 import VideoPlayer from "@/components/VideoPlayer";
 
-const stroke = { viewBox: "0 0 24 24" };
+const specs = [
+  { value: "1.9s", label: "0–60 mph¹" },
+  { value: "250+", label: "mph top speed¹" },
+  { value: "620mi", label: "range¹" },
+  { value: "4", label: "seats" },
+];
 
 export default function Page() {
   return (
     <>
       <Nav />
-
-      <section className="hero">
-        <div className="bg"><CarArt scene="hero" label="Tesla Roadster rear view" src={assets.hero} priority /></div>
-        <div className="wrap content">
-          <div className="wordmark">Roadster</div>
-          <div className="btn-row">
-            <a className="btn" href="#reserve">Reserve Now</a>
-            <a className="btn" href="#updates">Get Updates</a>
+      <main>
+        <section className="hero" id="top">
+          <div className="hero-media"><CarArt scene="hero" label="Tesla Roadster against a dark studio backdrop" src={assets.hero} priority /></div>
+          <div className="hero-shade" />
+          <div className="hero-content">
+            <p className="eyebrow hero-eyebrow">The next generation of electric performance</p>
+            <h1>Roadster<span className="hero-period">.</span></h1>
+            <p className="hero-copy">The quickest car in the world, with record-setting acceleration, range and performance.</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#reserve">Reserve your Roadster <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href="#performance">Explore performance <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
-        </div>
-        <div className="streak" />
-      </section>
+          <div className="hero-bottom"><span>All electric. All adrenaline.</span><a href="#design" aria-label="Scroll to Roadster design">Scroll to explore <span>↓</span></a></div>
+          <div className="hero-index">01 <i /> 06</div>
+        </section>
 
-      <section className="features">
-        <div className="grid">
-          <div className="cell"><div className="icon"><svg {...stroke}><path d="M2 14c4-6 16-6 20 0M4 16c3-4 13-4 16 0M12 4v6" /></svg></div><div className="label">Active Aero</div></div>
-          <div className="cell"><div className="icon"><svg {...stroke}><path d="M12 3v8M7 13l5 8 5-8M5 11h14" /></svg></div><div className="label">Cold-Gas Thrusters</div></div>
-          <div className="cell"><div className="icon"><svg {...stroke}><circle cx="12" cy="12" r="8" /><path d="M12 4v8l5 3" /></svg></div><div className="label">Multi-Mode Suction System</div></div>
-        </div>
-      </section>
+        <section className="spec-strip" aria-label="Estimated performance specifications">
+          {specs.map((spec, i) => <div className="spec" key={spec.label}><strong>{spec.value}</strong><span>{spec.label}</span><small>0{i + 1}</small></div>)}
+          <p className="spec-note">¹ Tesla-published estimates. Final specifications may vary.</p>
+        </section>
 
-      <Reveal className="split">
-        <div className="col-text">
-          <h2 className="h-acc">A True Pilot’s Car</h2>
-          <p>Roadster can perform at levels unlike any other production car. It goes beyond Plaid to unlock an entirely new dimension of driving. It challenges the limits of design, engineering and physics to deliver an expertly crafted extra-terrestrial vehicle.</p>
-        </div>
-        <div className="col-img"><CarArt scene="side" label="White Tesla Roadster" src={assets.pilot} /></div>
-      </Reveal>
-
-      <Reveal className="carousel"><Carousel /></Reveal>
-
-      <Reveal className="bleed-text">
-        <div className="bg"><CarArt scene="space" label="Roadster under the Milky Way" src={assets.world} /></div>
-        <div className="content">
-          <h2 className="h-acc">Out of This World</h2>
-          <p>We already put Roadster in a rocket. Now we put a rocket in Roadster. We created a vehicle capable of next-level performance. Additional SpaceX components can transform that road performance into a truly revolutionary experience.</p>
-        </div>
-      </Reveal>
-
-      <Reveal className="text-block">
-        <div className="inner">
-          <h2 className="h-acc">Beyond The Limits of Physics</h2>
-          <p>Our multi-mode fan and ground sealing system acts as a downforce generator, pulling air out from beneath the vehicle. This provides enough suction to hold the vehicle upside down, even when stationary. Powered fans and active wings maximize traction and cornering speeds in all conditions, achieving massive downforce at zero speed.</p>
-          <p>A next-gen steer-by-wire system offers incredible feedback in various road conditions. Activate Track Mode to lower the car and transform the suspension. High downforce or low drag modes can then be used as needed on the track.</p>
-        </div>
-      </Reveal>
-
-      <Reveal className="img-only"><CarArt scene="thr" label="Rear thruster pods" /></Reveal>
-
-      <Reveal className="bleed-text">
-        <div className="bg"><CarArt scene="steam" label="Roadster hovering in steam" src={assets.gravity} /></div>
-        <div className="content">
-          <h2 className="h-acc">Gravity Defying</h2>
-          <p>Advanced cold-gas thrusters use all-electric actuators to offer precise thrust, completing micro adjustments within a fraction of a second. This helps stabilize the vehicle in flight.</p>
-        </div>
-      </Reveal>
-
-      <Reveal className="center-bleed">
-        <div className="bg"><CarArt scene="red" label="Red taillight bar" /></div>
-        <div className="content">
-          <h2 className="wordmark" style={{ fontSize: "clamp(36px,6vw,80px)" }}>Light. Speed.</h2>
-          <p style={{ color: "#d6d6d6" }}>A single, unbroken bar of light stretches the full width of the rear — signaling what just passed you in a fraction of a second.</p>
-        </div>
-      </Reveal>
-
-      <Reveal className="perf" id="reserve">
-        <h2>Performance</h2>
-        <div className="sub">By Reservation</div>
-        <p className="desc">Road ready with seating for two. Features active aerodynamics and a multi-mode suction system that maximizes downforce for next-level performance on and off the track.</p>
-        <div className="augments">Augments</div>
-        <div className="aug-img"><CarArt scene="side" label="Roadster augments" src={assets.augments} /></div>
-        <div className="cards">
-          <div className="card">
-            <span className="tag">Limited Release</span>
-            <h3>Thrust</h3>
-            <p>Race ready with seating for two. Features a multi-mode suction system paired with cold-gas thrusters in the rear of the vehicle that propel Roadster from 0-60 in under 1 second.</p>
+        <Reveal className="editorial-section" id="design">
+          <div className="section-heading">
+            <p className="eyebrow">01 / Design without compromise</p>
+            <h2>Made to move<br /><em>you.</em></h2>
+            <p className="section-intro">Every curve has a purpose. Roadster pairs a sculpted silhouette with a driver-focused cabin and the unmistakable presence of a true performance car.</p>
+            <a className="text-link" href="#gallery">Discover the details <span>↓</span></a>
           </div>
-          <div className="card">
-            <span className="tag">Invite Only</span>
-            <h3>Rocket</h3>
-            <p>Air ready with seating for two. Features a multi-mode suction system paired with cold-gas thrusters positioned around the perimeter of the vehicle that support forward and upward acceleration as well as lateral rotational movement. So yes, it can fly.</p>
-            <div className="note">Note: Not approved for public road use</div>
+          <div className="design-image"><CarArt scene="side" label="Roadster side profile" src={assets.pilot} /></div>
+          <span className="image-caption">Form follows feeling — Roadster in profile</span>
+        </Reveal>
+
+        <Reveal className="gallery-section" id="gallery">
+          <div className="gallery-heading"><div><p className="eyebrow">02 / A closer look</p><h2>Every angle.<br /><em>Every detail.</em></h2></div><p>Designed to turn air into advantage and every glance into a double take.</p></div>
+          <div className="gallery-grid">
+            <figure className="gallery-large"><Image src={assets.carousel[0]} alt="Roadster aerodynamic body detail" fill sizes="(max-width: 760px) 100vw, 60vw" /><figcaption>01 — Aerodynamics, sculpted</figcaption></figure>
+            <figure className="gallery-small"><Image src={assets.carousel[1]} alt="Roadster finish catching the light" fill sizes="(max-width: 760px) 100vw, 35vw" /><figcaption>02 — A finish in motion</figcaption></figure>
+            <figure className="gallery-wide"><Image src={assets.carousel[2]} alt="Roadster exterior detail" fill sizes="(max-width: 760px) 100vw, 50vw" /><figcaption>03 — Precision from every perspective</figcaption></figure>
+            <figure className="gallery-small"><Image src={assets.carousel[3]} alt="Roadster detail in dramatic lighting" fill sizes="(max-width: 760px) 100vw, 35vw" /><figcaption>04 — Designed to command attention</figcaption></figure>
+            <figure className="gallery-wide"><Image src={assets.carousel[4]} alt="Roadster design study" fill sizes="(max-width: 760px) 100vw, 50vw" /><figcaption>05 — The Roadster form</figcaption></figure>
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
 
-      <Reveal className="video-sec" id="updates">
-        <VideoPlayer />
-        <h2>See For Yourself</h2>
-        <div className="cap">Feat of strength complete.</div>
-      </Reveal>
+        <Reveal className="performance-section" id="performance">
+          <div className="performance-photo"><CarArt scene="space" label="Roadster beneath a star-filled sky" src={assets.world} /></div>
+          <div className="performance-copy"><p className="eyebrow">03 / Performance without a ceiling</p><h2>Leave ordinary<br /><em>behind.</em></h2><p>Instant electric torque meets painstakingly engineered aerodynamics. Roadster is designed to make the impossible feel immediate.</p><a className="text-link" href="#reserve">See reservation options <span>↗</span></a></div>
+          <div className="speed-line" aria-hidden="true" />
+        </Reveal>
 
-      <Reveal className="final">
-        <div className="wordmark">Roadster</div>
-        <div style={{ maxWidth: 1000, margin: "0 auto 34px" }}><CarArt scene="side" label="Tesla Roadster" src={assets.end} /></div>
-        <div className="btn-row"><a className="btn light" href="#reserve">Reserve Now</a></div>
-        <div className="fine">
-          <p>*Available with the Rocket trim only, which is not available in all regions.</p>
-          <p>The features and specifications indicated on this page are reflective of our Thrust augment only and are available as an optional upgrade.</p>
-        </div>
-      </Reveal>
+        <Reveal className="feature-section">
+          <div className="feature-intro"><p className="eyebrow">The details make the difference</p><h2>Technology<br />with <em>intent.</em></h2></div>
+          <div className="feature-list">
+            <article><span>01</span><div><h3>Active aerodynamics</h3><p>Adaptive surfaces work with the airflow to balance low drag and high downforce.</p></div><b>↗</b></article>
+            <article><span>02</span><div><h3>All-electric powertrain</h3><p>Immediate response and all-wheel drive put confident control at your fingertips.</p></div><b>↗</b></article>
+            <article><span>03</span><div><h3>Driver-first cockpit</h3><p>A focused interior brings the road, the controls and up to four occupants together.</p></div><b>↗</b></article>
+          </div>
+        </Reveal>
 
-      <footer><span>Tesla © 2026</span><a href="#">Privacy &amp; Legal</a></footer>
+        <Reveal className="augment-section">
+          <div className="augment-photo"><CarArt scene="steam" label="Roadster with optional SpaceX package" src={assets.gravity} /></div>
+          <div className="augment-card"><p className="eyebrow">04 / Optional package</p><h2>Roadster,<br /><em>augmented.</em></h2><p>Explore the optional SpaceX package and its cold-gas thrusters. Package availability, features and use are subject to Tesla’s terms and regional restrictions.</p><a className="text-link" href="https://www.tesla.com/roadster" target="_blank" rel="noreferrer">Package details at Tesla <span>↗</span></a></div>
+          <div className="augment-detail"><CarArt scene="side" label="Roadster package details" src={assets.augments} /></div>
+        </Reveal>
+
+        <Reveal className="film-section" id="film">
+          <div className="film-heading"><p className="eyebrow">05 / Feel the road</p><h2>More than a number.</h2></div>
+          <VideoPlayer />
+          <p className="film-caption">Roadster — built to be experienced.</p>
+        </Reveal>
+
+        <Reveal className="reserve-section" id="reserve">
+          <div className="reserve-image"><CarArt scene="side" label="Tesla Roadster ready for its next chapter" src={assets.end} /></div>
+          <div className="reserve-content"><p className="eyebrow">06 / Your next chapter starts here</p><h2>Make room<br />for <em>Roadster.</em></h2><p>Register your interest and get the latest information on availability, specifications and reservation details.</p><a className="btn btn-primary" href="https://www.tesla.com/roadster" target="_blank" rel="noreferrer">Visit Tesla Roadster <span aria-hidden="true">↗</span></a><small>Opens the official Tesla Roadster page. Reservations and availability are managed by Tesla.</small></div>
+          <div className="reserve-foot"><span>TESLA / ROADSTER</span><span>Designed for the drive of a lifetime.</span></div>
+        </Reveal>
+      </main>
+      <footer className="site-footer"><a href="#top" className="footer-mark">TESLA</a><span>© 2026 Tesla, Inc.</span><div><a href="#design">Design</a><a href="#performance">Performance</a><a href="#reserve">Reservations</a></div><a href="https://www.tesla.com/legal" target="_blank" rel="noreferrer">Privacy &amp; Legal ↗</a></footer>
     </>
   );
 }
