@@ -8,14 +8,14 @@ export default function VideoPlayer() {
   return (
     <div className="player">
       {playing ? (
-        <video src={assets.video} controls autoPlay playsInline style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <video src={assets.video} poster={assets.end} controls autoPlay playsInline preload="none" aria-label="Tesla Roadster reveal film" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       ) : (
         <>
-          <CarArt scene="side" label="Tesla live presentation" src={assets.end} />
+          <CarArt scene="side" label="Tesla Roadster reveal film preview" src={assets.end} />
           <button className="play" aria-label="Play video" onClick={() => setPlaying(true)}>
             <span className="circle"><span className="triangle" /></span>
           </button>
-          <div className="live">TESLA LIVE</div>
+          <div className="live">ROADSTER / THE REVEAL</div>
         </>
       )}
     </div>

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import CarArt from "@/components/CarArt";
 import Nav from "@/components/Nav";
+import RoadsterGallery from "@/components/RoadsterGallery";
 import Reveal from "@/components/Reveal";
 import { assets } from "@/lib/assets";
 import VideoPlayer from "@/components/VideoPlayer";
@@ -51,13 +51,7 @@ export default function Page() {
 
         <Reveal className="gallery-section" id="gallery">
           <div className="gallery-heading"><div><p className="eyebrow">02 / A closer look</p><h2>Every angle.<br /><em>Every detail.</em></h2></div><p>Designed to turn air into advantage and every glance into a double take.</p></div>
-          <div className="gallery-grid">
-            <figure className="gallery-large"><Image src={assets.carousel[0]} alt="Roadster aerodynamic body detail" fill sizes="(max-width: 760px) 100vw, 60vw" /><figcaption>01 — Aerodynamics, sculpted</figcaption></figure>
-            <figure className="gallery-small"><Image src={assets.carousel[1]} alt="Roadster finish catching the light" fill sizes="(max-width: 760px) 100vw, 35vw" /><figcaption>02 — A finish in motion</figcaption></figure>
-            <figure className="gallery-wide"><Image src={assets.carousel[2]} alt="Roadster exterior detail" fill sizes="(max-width: 760px) 100vw, 50vw" /><figcaption>03 — Precision from every perspective</figcaption></figure>
-            <figure className="gallery-small"><Image src={assets.carousel[3]} alt="Roadster detail in dramatic lighting" fill sizes="(max-width: 760px) 100vw, 35vw" /><figcaption>04 — Designed to command attention</figcaption></figure>
-            <figure className="gallery-wide"><Image src={assets.carousel[4]} alt="Roadster design study" fill sizes="(max-width: 760px) 100vw, 50vw" /><figcaption>05 — The Roadster form</figcaption></figure>
-          </div>
+          <RoadsterGallery />
         </Reveal>
 
         <Reveal className="performance-section" id="performance">
