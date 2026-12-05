@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Tesla Roadster | All-electric performance",
-  description: "Discover the Tesla Roadster: all-electric performance, sculpted design and reservation information.",
+  description: "Discover the Tesla Roadster: all-electric performance, sculpted design and direct purchase inquiries.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 

@@ -25,7 +25,7 @@ export default function Page() {
             <h1>Roadster<span className="hero-period">.</span></h1>
             <p className="hero-copy">The quickest car in the world, with record-setting acceleration, range and performance.</p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#reserve">Reserve your Roadster <span aria-hidden="true">↗</span></a>
+              <a className="btn btn-primary" href="tel:+17194838920">Call to purchase <span aria-hidden="true">↗</span></a>
               <a className="text-link" href="#performance">Explore performance <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -56,7 +56,7 @@ export default function Page() {
 
         <Reveal className="performance-section" id="performance">
           <div className="performance-photo"><CarArt scene="space" label="Roadster beneath a star-filled sky" src={assets.world} /></div>
-          <div className="performance-copy"><p className="eyebrow">03 / Performance without a ceiling</p><h2>Leave ordinary<br /><em>behind.</em></h2><p>Instant electric torque meets painstakingly engineered aerodynamics. Roadster is designed to make the impossible feel immediate.</p><a className="text-link" href="#reserve">See reservation options <span>↗</span></a></div>
+          <div className="performance-copy"><p className="eyebrow">03 / Performance without a ceiling</p><h2>Leave ordinary<br /><em>behind.</em></h2><p>Instant electric torque meets painstakingly engineered aerodynamics. Roadster is designed to make the impossible feel immediate.</p><a className="text-link" href="tel:+17194838920">Talk to sales <span>↗</span></a></div>
           <div className="speed-line" aria-hidden="true" />
         </Reveal>
 
@@ -81,13 +81,13 @@ export default function Page() {
           <p className="film-caption">Roadster — built to be experienced.</p>
         </Reveal>
 
-        <Reveal className="reserve-section" id="reserve">
-          <div className="reserve-image"><CarArt scene="side" label="Tesla Roadster ready for its next chapter" src={assets.end} /></div>
-          <div className="reserve-content"><p className="eyebrow">06 / Your next chapter starts here</p><h2>Make room<br />for <em>Roadster.</em></h2><p>Register your interest and get the latest information on availability, specifications and reservation details.</p><a className="btn btn-primary" href="https://www.tesla.com/roadster" target="_blank" rel="noreferrer">Visit Tesla Roadster <span aria-hidden="true">↗</span></a><small>Opens the official Tesla Roadster page. Reservations and availability are managed by Tesla.</small></div>
-          <div className="reserve-foot"><span>TESLA / ROADSTER</span><span>Designed for the drive of a lifetime.</span></div>
+        <Reveal className="purchase-section" id="purchase">
+          <div className="purchase-image"><CarArt scene="side" label="Tesla Roadster ready for its next chapter" src={assets.end} /></div>
+          <div className="purchase-content"><p className="eyebrow">06 / Make it yours</p><h2>Own the<br /><em>Roadster.</em></h2><p>Call our sales team to discuss purchasing the Tesla Roadster and get the latest details on availability.</p><a className="btn btn-primary" href="tel:+17194838920">Call to purchase <span aria-hidden="true">↗</span></a><a className="purchase-number" href="tel:+17194838920">+1 (719) 483-8920</a></div>
+          <div className="purchase-foot"><span>TESLA / ROADSTER</span><span>Designed for the drive of a lifetime.</span></div>
         </Reveal>
       </main>
-      <footer className="site-footer"><a href="#top" className="footer-mark">TESLA</a><span>© 2026 Tesla, Inc.</span><div><a href="#design">Design</a><a href="#performance">Performance</a><a href="#reserve">Reservations</a></div><a href="https://www.tesla.com/legal" target="_blank" rel="noreferrer">Privacy &amp; Legal ↗</a></footer>
+      <footer className="site-footer"><a href="#top" className="footer-mark">TESLA</a><span>© 2026 Tesla, Inc.</span><div><a href="#design">Design</a><a href="#performance">Performance</a><a href="#purchase">Purchase</a><a href="tel:+17194838920">+1 (719) 483-8920</a></div><a href="https://www.tesla.com/legal" target="_blank" rel="noreferrer">Privacy &amp; Legal ↗</a></footer>
     </>
   );
 }
